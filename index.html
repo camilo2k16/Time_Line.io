@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Educación Sostenible – Líneas de Tiempo</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Josefin+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --bg:#06120d; --deep:#0b2016; --forest:#1b4332; --moss:#2d6a4f;
+  --sage:#52b788; --mint:#95d5b2; --gold:#e9c46a; --amber:#f4a261;
+  --cream:#f0ebe0; --sand:#d9c9a8; --muted:rgba(240,235,224,.5);
+}
+html,body { width:100%; height:100%; overflow:hidden;
+  background:var(--bg); font-family:'Josefin Sans',sans-serif;
+  color:var(--cream); user-select:none; }
+
+/* ── SELECTOR ── */
+#selector {
+  position:fixed; inset:0; z-index:200;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3rem;
+  background:radial-gradient(ellipse 70% 60% at 50% 40%,#0f2d1f 0%,var(--bg) 70%);
+  transition:opacity .7s,visibility .7s;
+}
+#selector.out{opacity:0;visibility:hidden;pointer-events:none;}
+.sel-eyebrow{font-size:.75rem;letter-spacing:.35em;text-transform:uppercase;color:var(--sage);opacity:.8;}
+.sel-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.4rem,5vw,4rem);
+  font-weight:700;line-height:1.1;text-align:center;color:var(--cream);}
+.sel-title em{font-style:italic;color:var(--sage);}
+.sel-cards{display:flex;gap:2rem;flex-wrap:wrap;justify-content:center;}
+.sel-card{position:relative;width:280px;padding:2.5rem 2rem 2rem;border-radius:20px;
+  border:1px solid rgba(82,183,136,.25);
+  background:linear-gradient(160deg,rgba(27,67,50,.9) 0%,rgba(11,32,22,.95) 100%);
+  cursor:pointer;overflow:hidden;transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s;}
+.sel-card::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 30% 0%,rgba(82,183,136,.18),transparent 55%);pointer-events:none;}
+.sel-card:hover{transform:translateY(-10px) scale(1.02);
+  box-shadow:0 28px 60px rgba(0,0,0,.55),0 0 0 1px rgba(82,183,136,.4);}
+.sel-num{font-family:'Cormorant Garamond',serif;font-size:5.5rem;font-weight:700;line-height:1;
+  color:var(--sage);opacity:.2;position:absolute;top:.5rem;right:1.2rem;}
+.sel-label{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.6rem;}
+.sel-name{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;color:var(--cream);line-height:1.2;}
+.sel-sub{margin-top:.8rem;font-size:.8rem;color:var(--sand);line-height:1.5;}
+.sel-arrow{margin-top:1.5rem;display:inline-flex;align-items:center;gap:.5rem;
+  font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);}
+.sel-arrow svg{transition:transform .3s;}
+.sel-card:hover .sel-arrow svg{transform:translateX(5px);}
+
+/* ── STAGE ── */
+#stage-wrap{position:fixed;inset:0;overflow:hidden;display:none;}
+#stage-wrap.active{display:block;}
+#stars-canvas{position:fixed;inset:0;pointer-events:none;z-index:0;}
+
+/* ── WORLD (the zooming canvas) ── */
+#world{position:absolute;transform-origin:0 0;transition:transform .95s cubic-bezier(.77,0,.18,1);will-change:transform;}
+
+/* rail */
+#rail{position:absolute;height:4px;
+  background:linear-gradient(90deg,transparent 0%,rgba(82,183,136,.3) 5%,var(--sage) 30%,var(--mint) 50%,var(--sage) 70%,rgba(82,183,136,.3) 95%,transparent 100%);
+  box-shadow:0 0 18px rgba(82,183,136,.35);}
+#rail::after{content:'';position:absolute;inset:0;background:inherit;filter:blur(6px);opacity:.4;
+  animation:rp 3s ease-in-out infinite;}
+@keyframes rp{0%,100%{opacity:.2;}50%{opacity:.6;}}
+
+/* node */
+.nw{position:absolute;transform:translate(-50%,-50%);z-index:5;cursor:pointer;}
+.nd{width:22px;height:22px;border-radius:50%;background:var(--moss);border:3px solid var(--sage);
+  transition:background .3s,box-shadow .3s,transform .3s;}
+.nw:hover .nd,.nw.active .nd{background:var(--gold);border-color:var(--gold);transform:scale(1.35);
+  box-shadow:0 0 0 8px rgba(233,196,106,.18),0 0 24px rgba(233,196,106,.4);}
+.ny{position:absolute;top:26px;left:50%;transform:translateX(-50%);
+  font-size:.65rem;font-weight:700;letter-spacing:.1em;color:rgba(240,235,224,.45);
+  white-space:nowrap;pointer-events:none;transition:color .3s;}
+.nw.active .ny{color:var(--gold);}
+.nc{position:absolute;left:50%;transform:translateX(-50%);width:2px;pointer-events:none;}
+
+/* slide card */
+.sc{position:absolute;width:520px;max-width:88vw;
+  background:linear-gradient(145deg,rgba(27,67,50,.97) 0%,rgba(11,32,22,.99) 100%);
+  border:1px solid rgba(82,183,136,.2);border-radius:22px;
+  padding:2.2rem 2.5rem 2rem;
+  box-shadow:0 40px 80px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.04);
+  opacity:0;pointer-events:none;
+  transition:opacity .45s ease,transform .5s cubic-bezier(.34,1.2,.64,1);}
+.sc::before{content:'';position:absolute;top:0;left:2.5rem;right:2.5rem;height:2px;
+  background:linear-gradient(90deg,transparent,var(--sage),transparent);border-radius:1px;}
+.sc.vis{opacity:1;pointer-events:auto;}
+.sc-yr{font-family:'Cormorant Garamond',serif;font-size:3.8rem;font-weight:700;line-height:1;
+  color:var(--sage);opacity:.22;position:absolute;top:1rem;right:1.6rem;pointer-events:none;}
+.sc-tag{font-size:.63rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;}
+.sc-title{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:600;
+  line-height:1.25;color:var(--cream);margin-bottom:.85rem;}
+.sc-body{font-size:.83rem;line-height:1.8;color:var(--sand);font-weight:300;}
+.sc-spk{display:inline-flex;align-items:center;gap:.4rem;margin-top:1.2rem;
+  font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--sage);
+  background:rgba(82,183,136,.08);border:1px solid rgba(82,183,136,.2);
+  padding:.28rem .8rem;border-radius:100px;}
+
+/* ── UI chrome ── */
+#progress-bar{position:fixed;top:0;left:0;z-index:300;height:3px;
+  background:linear-gradient(90deg,var(--sage),var(--gold));transition:width .55s ease;
+  box-shadow:0 0 10px rgba(82,183,136,.5);}
+#topbar{position:fixed;top:0;left:0;right:0;z-index:250;height:54px;
+  background:linear-gradient(to bottom,rgba(6,18,13,.95),transparent);
+  display:flex;align-items:center;padding:0 1.4rem;gap:1.2rem;}
+#topbar-title{flex:1;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(240,235,224,.45);text-align:center;}
+.tab-pill{font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;
+  padding:.32rem .9rem;border-radius:100px;border:1px solid rgba(82,183,136,.3);
+  background:none;color:var(--muted);cursor:pointer;transition:all .22s;}
+.tab-pill.on{background:var(--moss);border-color:var(--sage);color:var(--cream);}
+.tab-pill:hover:not(.on){border-color:var(--sage);color:var(--cream);}
+#btn-menu{font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;
+  padding:.32rem .9rem;border-radius:100px;border:1px solid rgba(233,196,106,.3);
+  background:none;color:var(--gold);cursor:pointer;transition:all .22s;}
+#btn-menu:hover{background:rgba(233,196,106,.1);}
+
+#nav{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);z-index:250;
+  display:flex;align-items:center;gap:.9rem;
+  background:rgba(11,32,22,.88);backdrop-filter:blur(12px);
+  padding:.6rem 1.1rem;border-radius:60px;
+  border:1px solid rgba(82,183,136,.2);box-shadow:0 8px 32px rgba(0,0,0,.4);}
+.nbtn{width:42px;height:42px;border-radius:50%;border:1px solid rgba(82,183,136,.4);
+  background:rgba(45,106,79,.25);color:var(--cream);cursor:pointer;font-size:1rem;
+  display:flex;align-items:center;justify-content:center;transition:all .22s;}
+.nbtn:hover:not(:disabled){background:var(--moss);transform:scale(1.1);}
+.nbtn:disabled{opacity:.2;cursor:default;}
+#nav-ctr{font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--sand);
+  min-width:54px;text-align:center;}
+#nav-dots{display:flex;gap:5px;align-items:center;max-width:180px;overflow:hidden;}
+.ndot{width:6px;height:6px;border-radius:50%;background:rgba(82,183,136,.28);
+  cursor:pointer;transition:all .3s;flex-shrink:0;}
+.ndot.on{background:var(--sage);transform:scale(1.5);}
+
+#spk-badge{position:fixed;bottom:5.8rem;right:1.4rem;z-index:250;
+  background:rgba(11,32,22,.9);backdrop-filter:blur(10px);
+  border:1px solid rgba(82,183,136,.22);border-radius:10px;
+  padding:.55rem .9rem;font-size:.67rem;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--sage);transition:opacity .4s;}
+#spk-badge b{color:var(--cream);font-weight:600;}
+</style>
+</head>
+<body>
+
+<!-- SELECTOR -->
+<div id="selector">
+  <div class="sel-eyebrow">Presentación Interactiva</div>
+  <div class="sel-title">Historia de la<br><em>Educación Sostenible</em></div>
+  <div class="sel-cards">
+    <div class="sel-card" onclick="boot(0)">
+      <div class="sel-num">1</div>
+      <div class="sel-label">Primera Dupla</div>
+      <div class="sel-name">Mariela &amp; Mary</div>
+      <div class="sel-sub">11 hitos · 1972 – 2020<br>Guión completo con narrativa</div>
+      <div class="sel-arrow">Explorar
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
+          <path d="M1 6h14M9 1l6 5-6 5" stroke="#52b788" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+    <div class="sel-card" onclick="boot(1)">
+      <div class="sel-num">2</div>
+      <div class="sel-label">Segunda Dupla</div>
+      <div class="sel-name">Persona 1 &amp; Persona 2</div>
+      <div class="sel-sub">11 hitos · 1972 – 2020<br>Perspectiva complementaria</div>
+      <div class="sel-arrow">Explorar
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
+          <path d="M1 6h14M9 1l6 5-6 5" stroke="#52b788" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STAGE -->
+<div id="stage-wrap">
+  <canvas id="stars-canvas"></canvas>
+  <div id="world">
+    <div id="rail"></div>
+  </div>
+</div>
+
+<div id="progress-bar" style="width:0"></div>
+
+<div id="topbar">
+  <button class="tab-pill" id="tab0" onclick="boot(0)">Línea 1</button>
+  <button class="tab-pill" id="tab1" onclick="boot(1)">Línea 2</button>
+  <div id="topbar-title"></div>
+  <button id="btn-menu" onclick="backMenu()">↩ Menú</button>
+</div>
+
+<div id="nav" style="display:none">
+  <button class="nbtn" id="bp" onclick="step(-1)">&#8592;</button>
+  <div id="nav-dots"></div>
+  <span id="nav-ctr">1/1</span>
+  <button class="nbtn" id="bn" onclick="step(1)">&#8594;</button>
+</div>
+
+<div id="spk-badge" style="display:none">🎙 <b id="spk-name"></b></div>
+
+<script>
+/* ── DATA ── */
+const TL = [
+  { title:"Línea de Tiempo 1 · Mariela & Mary", items:[
+    {year:"1972",title:"Conferencia de Estocolmo",spk:"Mariela",pos:"above",
+     body:"La primera Conferencia de las Naciones Unidas sobre el Medio Ambiente Humano se realizó en Estocolmo, Suecia. Por primera vez los gobiernos del mundo reconocieron que el deterioro ambiental era un problema global y que la educación debía ser parte de la solución. Fue, literalmente, la semilla."},
+    {year:"1977",title:"Declaración de Tbilisi",spk:"Mary",pos:"below",
+     body:"La UNESCO y el PNUMA organizaron la primera conferencia intergubernamental sobre Educación Ambiental en Tbilisi, Georgia. Se aprobaron los principios, objetivos y estrategias para educar sobre el ambiente. Muchos de esos principios siguen siendo la base de la educación sostenible actual."},
+    {year:"1987",title:"Informe Brundtland",spk:"Mariela",pos:"above",
+     body:"La Comisión Brundtland publicó 'Nuestro Futuro Común', acuñando el término 'desarrollo sostenible': satisfacer las necesidades del presente sin comprometer las de las generaciones futuras. Dejó claro que sin educación el desarrollo sostenible era imposible."},
+    {year:"1992",title:"Cumbre de la Tierra – Río",spk:"Mary",pos:"below",
+     body:"La Agenda 21, en su Capítulo 36, ordenó formalmente a los países reorientar sus sistemas educativos hacia el desarrollo sostenible. La educación dejó de ser sugerencia y se convirtió en política global firmada por 178 naciones."},
+    {year:"1994",title:"Declaración de Talloires",spk:"Mariela",pos:"above",
+     body:"Más de 350 rectores universitarios firmaron la Declaración de Talloires, comprometiéndose a incluir la sostenibilidad en sus currículas. La academia asumió su responsabilidad ambiental de manera colectiva y formal."},
+    {year:"2000",title:"Carta de la Tierra",spk:"Mariela",pos:"below",
+     body:"Se aprobó la Carta de la Tierra, un documento ético que hoy guía a muchas instituciones educativas, estableciendo principios para construir una sociedad global justa, sostenible y pacífica en el siglo XXI."},
+    {year:"2002",title:"Cumbre de Johannesburgo",spk:"Mary",pos:"above",
+     body:"Durante la Cumbre Mundial sobre Desarrollo Sostenible en Johannesburgo se propuso un Decenio de las Naciones Unidas de la EDS, adoptado formalmente por la ONU para el período 2005–2014."},
+    {year:"2005–2014",title:"Decenio EDS – UNESCO",spk:"Mariela",pos:"below",
+     body:"Durante esos diez años, más de 90 países reformaron sus currículos escolares. Se crearon redes de escuelas, universidades y comunidades comprometidas con aprender y actuar de manera responsable frente al planeta."},
+    {year:"2015",title:"Agenda 2030 y los ODS",spk:"Mary",pos:"above",
+     body:"La comunidad internacional aprobó los 17 ODS. El ODS 4 —Educación de Calidad— en su meta 4.7 establece explícitamente que los estudiantes deben adquirir conocimientos para promover el desarrollo sostenible. Fue un reconocimiento histórico."},
+    {year:"2019",title:"EDS para 2030 – UNESCO",spk:"Mariela",pos:"below",
+     body:"La UNESCO impulsa 'Educación para el Desarrollo Sostenible: hacia el logro de los ODS'. Su enfoque ya no es solo informar, sino transformar: pensamiento crítico, ciudadanía activa, justicia social y climática son los nuevos pilares."},
+    {year:"2020",title:"Pandemia y Urgencia Educativa",spk:"Mary",pos:"above",
+     body:"El COVID-19 recordó lo interconectados que estamos. Aceleró la digitalización educativa y reafirmó la urgencia de preparar a las nuevas generaciones no solo para el mercado laboral, sino para afrontar emergencias globales."}
+  ]},
+  { title:"Línea de Tiempo 2 · Persona 1 & Persona 2", items:[
+    {year:"1972",title:"Conferencia de Estocolmo",spk:"Persona 1",pos:"above",
+     body:"La humanidad comienza a notar los efectos de la industrialización masiva. La ONU convoca la primera gran conferencia ambiental del mundo en Estocolmo. El resultado: una declaración que reconoce la crisis ecológica global y coloca la educación como parte de la solución."},
+    {year:"1975",title:"Carta de Belgrado",spk:"Persona 2",pos:"below",
+     body:"La UNESCO publica la Carta de Belgrado, un documento que define seis metas para la educación ambiental: conciencia, conocimiento, actitudes, aptitudes, capacidad de evaluación y participación. Siguen siendo la base del aprendizaje ambiental en todo el mundo."},
+    {year:"1977",title:"Declaración de Tbilisi",spk:"Persona 1",pos:"above",
+     body:"Tbilisi se convierte en escenario histórico. La UNESCO y el PNUMA organizan la primera conferencia intergubernamental exclusivamente dedicada a la educación ambiental. Sus conclusiones son citadas hasta hoy en políticas educativas de todo el mundo."},
+    {year:"1987",title:"Informe Brundtland",spk:"Persona 2",pos:"below",
+     body:"La Comisión Brundtland cambia el lenguaje: ya no se habla solo de medio ambiente, sino de desarrollo sostenible —concepto que integra economía, sociedad y ecología—. Sin educación de calidad, ningún modelo sostenible es posible."},
+    {year:"1992",title:"Cumbre de la Tierra – Río",spk:"Persona 1",pos:"above",
+     body:"La Agenda 21, Capítulo 36, ordena formalmente a los países del mundo reorientar la educación hacia la sostenibilidad. No es una recomendación: es un mandato firmado por 178 naciones. La EDS nace como política global."},
+    {year:"1994",title:"Declaración de Talloires",spk:"Persona 2",pos:"below",
+     body:"Los rectores de las principales universidades del mundo se comprometen a transformar sus instituciones en espacios de aprendizaje sostenible. La academia empieza a asumir su responsabilidad ambiental de manera institucional."},
+    {year:"2002",title:"Propuesta del Decenio",spk:"Persona 1",pos:"above",
+     body:"En Johannesburgo se propone algo sin precedentes: un Decenio de la EDS. La ONU aprueba dedicar diez años —2005 a 2014— a transformar la educación desde adentro. La UNESCO asume la coordinación global."},
+    {year:"2005–2014",title:"El Decenio en Acción",spk:"Persona 2",pos:"below",
+     body:"Más de 90 países reforman sus currículos. Se crean redes de escuelas sostenibles, se forman docentes y se producen materiales en decenas de idiomas. Es el mayor esfuerzo coordinado en la historia de la educación ambiental."},
+    {year:"2015",title:"Agenda 2030 y ODS 4",spk:"Persona 1",pos:"above",
+     body:"La ONU aprueba los 17 ODS. El ODS 4 incluye en su meta 4.7 la exigencia explícita de educar para el desarrollo sostenible, los derechos humanos y la ciudadanía global. La EDS entra al núcleo de la agenda mundial."},
+    {year:"2019",title:"EDS para 2030 – Hoja de Ruta",spk:"Persona 2",pos:"below",
+     body:"La UNESCO lanza la hoja de ruta 'EDS para 2030'. Ya no basta informar o sensibilizar: el nuevo enfoque es transformador, buscando competencias para la acción, pensamiento sistémico y justicia climática."},
+    {year:"2020",title:"COVID-19 y la Educación del Futuro",spk:"Persona 1",pos:"above",
+     body:"Una pandemia que paralizó el mundo y aceleró de golpe la educación digital. Nos recordó que somos vulnerables e interdependientes, y que necesitamos sistemas educativos capaces de preparar a las personas para crisis globales. La educación sostenible ya no es el futuro. Es el ahora."}
+  ]}
+];
+
+/* ── CONSTANTS ── */
+const WW=6200, WH=860, RY=WH/2, MLX=280, MRX=280;
+const CARD_W=520, GAP_A=62, GAP_B=62;
+
+/* ── STATE ── */
+let tlIdx=0, cur=0, nwEls=[], scEls=[], posX=[];
+
+/* ── STARS ── */
+function drawStars(){
+  const c=document.getElementById('stars-canvas');
+  c.width=window.innerWidth; c.height=window.innerHeight;
+  const ctx=c.getContext('2d');
+  for(let i=0;i<130;i++){
+    const x=Math.random()*c.width, y=Math.random()*c.height, r=Math.random()*1.1+.15;
+    ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(149,213,178,${Math.random()*.22+.04})`; ctx.fill();
+  }
+}
+
+/* ── BOOT ── */
+function boot(idx){
+  tlIdx=idx; cur=0;
+  document.getElementById('selector').classList.add('out');
+  document.getElementById('stage-wrap').classList.add('active');
+  document.getElementById('nav').style.display='flex';
+  document.getElementById('spk-badge').style.display='block';
+  document.getElementById('tab0').classList.toggle('on',idx===0);
+  document.getElementById('tab1').classList.toggle('on',idx===1);
+  document.getElementById('topbar-title').textContent=TL[idx].title;
+  build(idx); drawStars();
+}
+function backMenu(){
+  document.getElementById('selector').classList.remove('out');
+  document.getElementById('stage-wrap').classList.remove('active');
+  document.getElementById('nav').style.display='none';
+  document.getElementById('spk-badge').style.display='none';
+}
+
+/* ── BUILD WORLD ── */
+function build(idx){
+  const world=document.getElementById('world');
+  world.querySelectorAll('.nw,.sc').forEach(e=>e.remove());
+  nwEls=[]; scEls=[]; posX=[];
+
+  const items=TL[idx].items, n=items.length;
+  const railL=MLX, railR=WW-MRX, railW=railR-railL;
+
+  const rail=document.getElementById('rail');
+  rail.style.cssText=`left:${railL}px;width:${railW}px;top:${RY-2}px;position:absolute;`;
+
+  /* dots */
+  const dotsEl=document.getElementById('nav-dots');
+  dotsEl.innerHTML='';
+
+  items.forEach((item,i)=>{
+    const x=railL+(i/(n-1))*railW;
+    posX.push(x);
+
+    /* node wrapper */
+    const nw=document.createElement('div');
+    nw.className='nw';
+    nw.style.cssText=`left:${x}px;top:${RY}px;`;
+    nw.onclick=()=>goTo(i);
+
+    const nd=document.createElement('div'); nd.className='nd';
+    const ny=document.createElement('div'); ny.className='ny'; ny.textContent=item.year;
+
+    /* connector */
+    const nc=document.createElement('div'); nc.className='nc';
+    if(item.pos==='above'){
+      nc.style.cssText=`bottom:11px;height:58px;
+        background:linear-gradient(to top,rgba(82,183,136,.55),rgba(82,183,136,.05));`;
+    } else {
+      nc.style.cssText=`top:11px;height:58px;
+        background:linear-gradient(to bottom,rgba(82,183,136,.55),rgba(82,183,136,.05));`;
+    }
+
+    nw.appendChild(nc); nw.appendChild(nd); nw.appendChild(ny);
+    world.appendChild(nw); nwEls.push(nw);
+
+    /* card */
+    const sc=document.createElement('div'); sc.className='sc';
+    // position card
+    let cx=x-CARD_W/2;
+    cx=Math.max(railL-80,Math.min(cx,railR-CARD_W+80));
+    const cy=item.pos==='above'
+      ? RY - GAP_A - 240   // approximate; will look right
+      : RY + GAP_B + 11;
+    sc.style.cssText=`left:${cx}px;top:${cy}px;width:${CARD_W}px;
+      transform:translateY(${item.pos==='above'?'14px':'-14px'});`;
+
+    sc.innerHTML=`
+      <div class="sc-yr">${item.year}</div>
+      <div class="sc-tag">${item.year}</div>
+      <div class="sc-title">${item.title}</div>
+      <div class="sc-body">${item.body}</div>
+      <div class="sc-spk">🎙 ${item.spk}</div>`;
+    world.appendChild(sc); scEls.push(sc);
+
+    /* nav dot */
+    const d=document.createElement('div'); d.className='ndot';
+    d.onclick=()=>goTo(i); dotsEl.appendChild(d);
+  });
+
+  goTo(0);
+}
+
+/* ── GO TO ── */
+function goTo(idx){
+  const items=TL[tlIdx].items, n=items.length;
+  cur=Math.max(0,Math.min(idx,n-1));
+
+  /* nodes */
+  nwEls.forEach((nw,i)=>nw.classList.toggle('active',i===cur));
+
+  /* cards */
+  scEls.forEach((sc,i)=>{
+    const dir=TL[tlIdx].items[i].pos==='above'?'14px':'-14px';
+    if(i===cur){
+      sc.style.transition='none';
+      sc.style.opacity='0';
+      sc.style.transform=`translateY(${dir})`;
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{
+        sc.style.transition='opacity .48s ease,transform .52s cubic-bezier(.34,1.2,.64,1)';
+        sc.style.opacity='1';
+        sc.style.transform='translateY(0)';
+        sc.style.pointerEvents='auto';
+      }));
+    } else {
+      sc.style.transition='opacity .28s ease,transform .28s ease';
+      sc.style.opacity='0';
+      sc.style.transform=`translateY(${dir})`;
+      sc.style.pointerEvents='none';
+    }
+  });
+
+  /* zoom */
+  zoomTo(cur);
+
+  /* ui */
+  document.getElementById('nav-ctr').textContent=`${cur+1} / ${n}`;
+  document.getElementById('bp').disabled=cur===0;
+  document.getElementById('bn').disabled=cur===n-1;
+  document.querySelectorAll('.ndot').forEach((d,i)=>d.classList.toggle('on',i===cur));
+  document.getElementById('progress-bar').style.width=((cur+1)/n*100)+'%';
+  document.getElementById('spk-name').textContent=items[cur].spk;
+}
+
+/* ── PREZI ZOOM ── */
+function zoomTo(idx){
+  const vw=window.innerWidth, vh=window.innerHeight;
+  const scale=Math.min(vw/700,vh/520,1.55);
+  const tx=vw/2-posX[idx]*scale;
+  const ty=vh/2-RY*scale;
+  document.getElementById('world').style.transform=`matrix(${scale},0,0,${scale},${tx},${ty})`;
+}
+
+function step(d){goTo(cur+d);}
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowDown') step(1);
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp') step(-1);
+  if(e.key==='Escape') backMenu();
+});
+window.addEventListener('resize',()=>{
+  drawStars();
+  if(document.getElementById('stage-wrap').classList.contains('active')) zoomTo(cur);
+});
+</script>
+</body>
+</html>
