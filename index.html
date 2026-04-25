@@ -151,7 +151,7 @@ html,body { width:100%; height:100%; overflow:hidden;
     <div class="sel-card" onclick="boot(0)">
       <div class="sel-num">1</div>
       <div class="sel-label">Primera Dupla</div>
-      <div class="sel-name">Mariela &amp; Mary</div>
+      <div class="sel-name"> &amp; Mary</div>
       <div class="sel-sub">11 hitos · 1972 – 2020<br>Guión completo con narrativa</div>
       <div class="sel-arrow">Explorar
         <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
@@ -202,52 +202,52 @@ html,body { width:100%; height:100%; overflow:hidden;
 <script>
 /* ── DATA ── */
 const TL = [
-  { title:"Línea de Tiempo 1 · Mariela & Mary", items:[
-    {year:"1972",title:"Conferencia de Estocolmo",spk:"Mariela",pos:"above",
+  { title:"Línea de Tiempo 1 ", items:[
+    {year:"1972",title:"Conferencia de Estocolmo",spk:"",pos:"above",
      body:"La primera Conferencia de las Naciones Unidas sobre el Medio Ambiente Humano se realizó en Estocolmo, Suecia. Por primera vez los gobiernos del mundo reconocieron que el deterioro ambiental era un problema global y que la educación debía ser parte de la solución. Fue, literalmente, la semilla."},
-    {year:"1977",title:"Declaración de Tbilisi",spk:"Mary",pos:"below",
+    {year:"1977",title:"Declaración de Tbilisi",spk:"",pos:"below",
      body:"La UNESCO y el PNUMA organizaron la primera conferencia intergubernamental sobre Educación Ambiental en Tbilisi, Georgia. Se aprobaron los principios, objetivos y estrategias para educar sobre el ambiente. Muchos de esos principios siguen siendo la base de la educación sostenible actual."},
-    {year:"1987",title:"Informe Brundtland",spk:"Mariela",pos:"above",
+    {year:"1987",title:"Informe Brundtland",spk:"",pos:"above",
      body:"La Comisión Brundtland publicó 'Nuestro Futuro Común', acuñando el término 'desarrollo sostenible': satisfacer las necesidades del presente sin comprometer las de las generaciones futuras. Dejó claro que sin educación el desarrollo sostenible era imposible."},
-    {year:"1992",title:"Cumbre de la Tierra – Río",spk:"Mary",pos:"below",
+    {year:"1992",title:"Cumbre de la Tierra – Río",spk:"",pos:"below",
      body:"La Agenda 21, en su Capítulo 36, ordenó formalmente a los países reorientar sus sistemas educativos hacia el desarrollo sostenible. La educación dejó de ser sugerencia y se convirtió en política global firmada por 178 naciones."},
-    {year:"1994",title:"Declaración de Talloires",spk:"Mariela",pos:"above",
+    {year:"1994",title:"Declaración de Talloires",spk:"",pos:"above",
      body:"Más de 350 rectores universitarios firmaron la Declaración de Talloires, comprometiéndose a incluir la sostenibilidad en sus currículas. La academia asumió su responsabilidad ambiental de manera colectiva y formal."},
-    {year:"2000",title:"Carta de la Tierra",spk:"Mariela",pos:"below",
-     body:"Se aprobó la Carta de la Tierra, un documento ético que hoy guía a muchas instituciones educativas, estableciendo principios para construir una sociedad global justa, sostenible y pacífica en el siglo XXI."},
-    {year:"2002",title:"Cumbre de Johannesburgo",spk:"Mary",pos:"above",
+    {year:"2000",title:"Carta de la Tierra",spk:"",pos:"below",
+     body:"Se aprobó la Carta de la Tierra, un  ético que hoy guía a muchas instituciones educativas, estableciendo principios para construir una sociedad global justa, sostenible y pacífica en el siglo XXI."},
+    {year:"2002",title:"Cumbre de Johannesburgo",spk:"",pos:"above",
      body:"Durante la Cumbre Mundial sobre Desarrollo Sostenible en Johannesburgo se propuso un Decenio de las Naciones Unidas de la EDS, adoptado formalmente por la ONU para el período 2005–2014."},
-    {year:"2005–2014",title:"Decenio EDS – UNESCO",spk:"Mariela",pos:"below",
+    {year:"2005–2014",title:"Decenio EDS – UNESCO",spk:"",pos:"below",
      body:"Durante esos diez años, más de 90 países reformaron sus currículos escolares. Se crearon redes de escuelas, universidades y comunidades comprometidas con aprender y actuar de manera responsable frente al planeta."},
-    {year:"2015",title:"Agenda 2030 y los ODS",spk:"Mary",pos:"above",
+    {year:"2015",title:"Agenda 2030 y los ODS",spk:"",pos:"above",
      body:"La comunidad internacional aprobó los 17 ODS. El ODS 4 —Educación de Calidad— en su meta 4.7 establece explícitamente que los estudiantes deben adquirir conocimientos para promover el desarrollo sostenible. Fue un reconocimiento histórico."},
-    {year:"2019",title:"EDS para 2030 – UNESCO",spk:"Mariela",pos:"below",
+    {year:"2019",title:"EDS para 2030 – UNESCO",spk:"",pos:"below",
      body:"La UNESCO impulsa 'Educación para el Desarrollo Sostenible: hacia el logro de los ODS'. Su enfoque ya no es solo informar, sino transformar: pensamiento crítico, ciudadanía activa, justicia social y climática son los nuevos pilares."},
-    {year:"2020",title:"Pandemia y Urgencia Educativa",spk:"Mary",pos:"above",
+    {year:"2020",title:"Pandemia y Urgencia Educativa",spk:"",pos:"above",
      body:"El COVID-19 recordó lo interconectados que estamos. Aceleró la digitalización educativa y reafirmó la urgencia de preparar a las nuevas generaciones no solo para el mercado laboral, sino para afrontar emergencias globales."}
   ]},
-  { title:"Línea de Tiempo 2 · Persona 1 & Persona 2", items:[
-    {year:"1972",title:"Conferencia de Estocolmo",spk:"Persona 1",pos:"above",
+  { title:"Línea de Tiempo 2 ", items:[
+    {year:"1972",title:"Conferencia de Estocolmo",spk:"",pos:"above",
      body:"La humanidad comienza a notar los efectos de la industrialización masiva. La ONU convoca la primera gran conferencia ambiental del mundo en Estocolmo. El resultado: una declaración que reconoce la crisis ecológica global y coloca la educación como parte de la solución."},
-    {year:"1975",title:"Carta de Belgrado",spk:"Persona 2",pos:"below",
+    {year:"1975",title:"Carta de Belgrado",spk:"",pos:"below",
      body:"La UNESCO publica la Carta de Belgrado, un documento que define seis metas para la educación ambiental: conciencia, conocimiento, actitudes, aptitudes, capacidad de evaluación y participación. Siguen siendo la base del aprendizaje ambiental en todo el mundo."},
-    {year:"1977",title:"Declaración de Tbilisi",spk:"Persona 1",pos:"above",
+    {year:"1977",title:"Declaración de Tbilisi",spk:"",pos:"above",
      body:"Tbilisi se convierte en escenario histórico. La UNESCO y el PNUMA organizan la primera conferencia intergubernamental exclusivamente dedicada a la educación ambiental. Sus conclusiones son citadas hasta hoy en políticas educativas de todo el mundo."},
-    {year:"1987",title:"Informe Brundtland",spk:"Persona 2",pos:"below",
+    {year:"1987",title:"Informe Brundtland",spk:"",pos:"below",
      body:"La Comisión Brundtland cambia el lenguaje: ya no se habla solo de medio ambiente, sino de desarrollo sostenible —concepto que integra economía, sociedad y ecología—. Sin educación de calidad, ningún modelo sostenible es posible."},
     {year:"1992",title:"Cumbre de la Tierra – Río",spk:"Persona 1",pos:"above",
      body:"La Agenda 21, Capítulo 36, ordena formalmente a los países del mundo reorientar la educación hacia la sostenibilidad. No es una recomendación: es un mandato firmado por 178 naciones. La EDS nace como política global."},
-    {year:"1994",title:"Declaración de Talloires",spk:"Persona 2",pos:"below",
+    {year:"1994",title:"Declaración de Talloires",spk:"",pos:"below",
      body:"Los rectores de las principales universidades del mundo se comprometen a transformar sus instituciones en espacios de aprendizaje sostenible. La academia empieza a asumir su responsabilidad ambiental de manera institucional."},
-    {year:"2002",title:"Propuesta del Decenio",spk:"Persona 1",pos:"above",
+    {year:"2002",title:"Propuesta del Decenio",spk:"",pos:"above",
      body:"En Johannesburgo se propone algo sin precedentes: un Decenio de la EDS. La ONU aprueba dedicar diez años —2005 a 2014— a transformar la educación desde adentro. La UNESCO asume la coordinación global."},
-    {year:"2005–2014",title:"El Decenio en Acción",spk:"Persona 2",pos:"below",
+    {year:"2005–2014",title:"El Decenio en Acción",spk:"",pos:"below",
      body:"Más de 90 países reforman sus currículos. Se crean redes de escuelas sostenibles, se forman docentes y se producen materiales en decenas de idiomas. Es el mayor esfuerzo coordinado en la historia de la educación ambiental."},
-    {year:"2015",title:"Agenda 2030 y ODS 4",spk:"Persona 1",pos:"above",
+    {year:"2015",title:"Agenda 2030 y ODS 4",spk:"",pos:"above",
      body:"La ONU aprueba los 17 ODS. El ODS 4 incluye en su meta 4.7 la exigencia explícita de educar para el desarrollo sostenible, los derechos humanos y la ciudadanía global. La EDS entra al núcleo de la agenda mundial."},
-    {year:"2019",title:"EDS para 2030 – Hoja de Ruta",spk:"Persona 2",pos:"below",
+    {year:"2019",title:"EDS para 2030 – Hoja de Ruta",spk:"",pos:"below",
      body:"La UNESCO lanza la hoja de ruta 'EDS para 2030'. Ya no basta informar o sensibilizar: el nuevo enfoque es transformador, buscando competencias para la acción, pensamiento sistémico y justicia climática."},
-    {year:"2020",title:"COVID-19 y la Educación del Futuro",spk:"Persona 1",pos:"above",
+    {year:"2020",title:"COVID-19 y la Educación del Futuro",spk:"",pos:"above",
      body:"Una pandemia que paralizó el mundo y aceleró de golpe la educación digital. Nos recordó que somos vulnerables e interdependientes, y que necesitamos sistemas educativos capaces de preparar a las personas para crisis globales. La educación sostenible ya no es el futuro. Es el ahora."}
   ]}
 ];
